@@ -1,0 +1,26 @@
+{
+  "company_name": "Norvex Industries plc",
+  "ticker": "NVX",
+  "base_currency": "GBP",
+  "shares_in_issue_millions": 145,
+  "current_dividend_per_share": 0.22,
+  "current_market_price": 8.50,
+  "eps_current": 0.72,
+  "payout_ratio_history_avg": 0.28,
+  "high_growth_rate": 0.14,
+  "high_growth_years": 6,
+  "transition_years": 6,
+  "terminal_growth_rate": 0.03,
+  "cost_of_equity": 0.105,
+  "history": [
+    {"year": 2018, "dividend_per_share": 0.09},
+    {"year": 2019, "dividend_per_share": 0.11},
+    {"year": 2020, "dividend_per_share": 0.12},
+    {"year": 2021, "dividend_per_share": 0.14},
+    {"year": 2022, "dividend_per_share": 0.16},
+    {"year": 2023, "dividend_per_share": 0.18},
+    {"year": 2024, "dividend_per_share": 0.20},
+    {"year": 2025, "dividend_per_share": 0.22}
+  ],
+  "notes": "Mid-cap industrial in fast-growth phase. Dividend tripled over seven years. Higher Ke reflects cyclical risk profile."
+}

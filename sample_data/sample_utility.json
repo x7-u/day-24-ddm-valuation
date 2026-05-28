@@ -1,0 +1,27 @@
+{
+  "company_name": "Heathwater Utilities plc",
+  "ticker": "HWU",
+  "base_currency": "GBP",
+  "shares_in_issue_millions": 720,
+  "current_dividend_per_share": 0.41,
+  "current_market_price": 8.20,
+  "eps_current": 0.54,
+  "payout_ratio_history_avg": 0.72,
+  "high_growth_rate": 0.025,
+  "high_growth_years": 4,
+  "transition_years": 3,
+  "terminal_growth_rate": 0.02,
+  "cost_of_equity": 0.065,
+  "history": [
+    {"year": 2017, "dividend_per_share": 0.33},
+    {"year": 2018, "dividend_per_share": 0.34},
+    {"year": 2019, "dividend_per_share": 0.35},
+    {"year": 2020, "dividend_per_share": 0.36},
+    {"year": 2021, "dividend_per_share": 0.37},
+    {"year": 2022, "dividend_per_share": 0.38},
+    {"year": 2023, "dividend_per_share": 0.39},
+    {"year": 2024, "dividend_per_share": 0.40},
+    {"year": 2025, "dividend_per_share": 0.41}
+  ],
+  "notes": "Regulated utility. Inflation-linked allowed returns translate to roughly 2.5 percent dividend growth. Low beta, low Ke."
+}

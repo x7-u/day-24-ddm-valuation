@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>DDM. Three-stage dividend discount model</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="cover">
+  <div class="cover-inner">
+    <span class="crown"><strong>DDM</strong>  /  THREE-STAGE DIVIDEND DISCOUNT MODEL</span>
+    <span class="pill" id="status-pill">
+      {% if env_key_ok %}DeepSeek V4 live{% else %}Deterministic mode{% endif %}
+    </span>
+  </div>
+</div>
+
+<div class="shell">
+
+  <section class="title-block">
+    <div class="eyebrow">EQUITY RESEARCH  /  INTRINSIC VALUE WORKING PAPER</div>
+    <h1 class="title">DDM<span class="dot">.</span></h1>
+    <p class="subtitle">A working-paper-style dividend discount model: three-stage projection (high growth then transition then Gordon terminal), full sensitivity grid across cost of equity and terminal growth, and a DeepSeek V4 commentary that interrogates each assumption against history.</p>
+    <div class="meta-strip">
+      <span><span class="key">Method</span>  Three-stage DDM  /  Gordon terminal</span>
+      <span><span class="key">Sensitivity</span>  Ke x g_terminal grid</span>
+      <span><span class="key">URL</span>  127.0.0.1:1024</span>
+    </div>
+  </section>
+
+  <section class="compose">
+    <div class="compose-head">
+      <span>VALUATION INPUTS</span>
+      <span class="ref">DDM-24 / WORKING PAPER</span>
+    </div>
+    <div class="samples">
+      <span class="label">SAMPLE</span>
+      {% for s in samples %}
+        <button class="chip" type="button" data-sample="{{ s.id }}" title="{{ s.label }}">{{ s.id|upper }}</button>
+      {% endfor %}
+    </div>
+
+    <form id="ddm-form" class="compose-form">
+
+      <div class="section-grid">
+        <div class="subcat-head">Company</div>
+        <div class="field">
+          <label for="f-company">Company</label>
+          <input id="f-company" name="company_name" type="text" value="Acme Holdings plc">
+        </div>
+        <div class="field">
+          <label for="f-ticker">Ticker</label>
+          <input id="f-ticker" name="ticker" type="text" value="ACME" style="text-transform:uppercase">
+        </div>
+        <div class="field">
+          <label for="f-currency">Currency</label>
+          <select id="f-currency" name="base_currency">
+            <option selected>GBP</option><option>USD</option><option>EUR</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-shares">Shares (millions)</label>
+          <input id="f-shares" name="shares_in_issue_millions" type="number" step="any" value="120">
+        </div>
+      </div>
+
+      <div class="section-grid">
+        <div class="subcat-head">Dividend and price</div>
+        <div class="field">
+          <label for="f-d0">D0 (current DPS)</label>
+          <input id="f-d0" name="current_dividend_per_share" type="number" step="any" value="0.50">
+          <span class="hint">current</span>
+        </div>
+        <div class="field">
+          <label for="f-mkt">Market price per share</label>
+          <input id="f-mkt" name="current_market_price" type="number" step="any" value="12.00">
+        </div>
+        <div class="field">
+          <label for="f-eps">EPS (current)</label>
+          <input id="f-eps" name="eps_current" type="number" step="any" value="1.10">
+          <span class="hint">for payout</span>
+        </div>
+        <div class="field">
+          <label for="f-payout">Payout ratio avg</label>
+          <input id="f-payout" name="payout_ratio_history_avg" type="number" step="any" value="0.45">
+          <span class="hint">optional</span>
+        </div>
+      </div>
+
+      <div class="section-grid">
+        <div class="subcat-head">Stage 1 (high growth)</div>
+        <div class="field">
+          <label for="f-g1">g1 (rate)</label>
+          <input id="f-g1" name="high_growth_rate" type="number" step="any" value="0.08">
+          <span class="hint">decimal</span>
+        </div>
+        <div class="field">
+          <label for="f-n1">N1 (years)</label>
+          <input id="f-n1" name="high_growth_years" type="number" step="1" value="5">
+        </div>
+        <div class="subcat-head">Stage 2 (transition)</div>
+        <div class="field">
+          <label for="f-n2">N2 (years)</label>
+          <input id="f-n2" name="transition_years" type="number" step="1" value="5">
+          <span class="hint">linear taper</span>
+        </div>
+        <div class="field"></div>
+        <div class="subcat-head">Stage 3 (terminal) and discount rate</div>
+        <div class="field">
+          <label for="f-gterm">g_terminal</label>
+          <input id="f-gterm" name="terminal_growth_rate" type="number" step="any" value="0.025">
+          <span class="hint">long-run</span>
+        </div>
+        <div class="field">
+          <label for="f-ke">Ke (cost of equity)</label>
+          <input id="f-ke" name="cost_of_equity" type="number" step="any" value="0.09">
+          <span class="hint">must exceed g_term</span>
+        </div>
+        <div class="field"></div>
+        <div class="field"></div>
+      </div>
+
+      <h3 class="subcat-head" style="grid-column:auto;margin-top:18px;">Dividend history (optional, used for CAGR sanity check)</h3>
+      <table class="history-table" id="history-table">
+        <thead>
+          <tr><th>YEAR</th><th>DIVIDEND PER SHARE</th><th></th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <button class="add-btn" type="button" id="add-hist-btn">+ ADD YEAR</button>
+
+      <div class="compose-actions">
+        <button class="btn-go" id="run-btn" type="submit">RUN VALUATION</button>
+        <label class="toggle"><input type="checkbox" id="f-skip-ai"> Skip AI commentary</label>
+        <span class="run-status" id="run-status" hidden></span>
+      </div>
+    </form>
+  </section>
+
+  <div id="result" class="result-region" hidden>
+
+    <div class="valuation-stamp" id="valuation-stamp"></div>
+
+    <div class="tabbar">
+      <div class="tab active" data-tab="projection">I. PROJECTION</div>
+      <div class="tab" data-tab="commentary">II. COMMENTARY</div>
+      <div class="tab" data-tab="sensitivity">III. SENSITIVITY</div>
+      <div class="tab" data-tab="charts">IV. FIGURES</div>
+    </div>
+    <div class="tabpanel" id="tab-projection"></div>
+    <div class="tabpanel" id="tab-commentary" hidden></div>
+    <div class="tabpanel" id="tab-sensitivity" hidden></div>
+    <div class="tabpanel" id="tab-charts" hidden>
+      <div class="charts-grid">
+        <div class="chart-card">
+          <h3>FIG. I  /  DIVIDEND PROJECTION</h3>
+          <img id="ch-proj" alt="Dividend projection">
+        </div>
+        <div class="chart-card">
+          <h3>FIG. II  /  PV BREAKDOWN</h3>
+          <img id="ch-break" alt="PV breakdown">
+        </div>
+        <div class="chart-card full">
+          <h3>FIG. III  /  SENSITIVITY HEATMAP</h3>
+          <img id="ch-sens" alt="Sensitivity">
+        </div>
+      </div>
+    </div>
+
+    <div class="exports">
+      <button class="dl-btn primary" id="dl-xlsx" type="button">XLSX WORKING PAPER</button>
+      <button class="dl-btn" id="dl-stages" type="button">STAGES CSV</button>
+      <button class="dl-btn" id="dl-sens" type="button">SENSITIVITY CSV</button>
+      <button class="dl-btn" id="dl-com" type="button">COMMENTARY CSV</button>
+    </div>
+  </div>
+
+  <div class="empty" id="empty">No valuation drafted yet. Pick a sample chip above or fill in the inputs and press <b>RUN VALUATION</b>.</div>
+
+  <div class="foot">
+    <span>DDM-24  /  INTRINSIC VALUE WORKING PAPER  /  127.0.0.1:1024</span>
+    <span>FOR EDUCATIONAL USE  /  NOT INVESTMENT ADVICE</span>
+  </div>
+</div>
+<script src="/static/app.js"></script>
+</body>
+</html>

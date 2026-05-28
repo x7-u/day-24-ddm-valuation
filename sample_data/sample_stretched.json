@@ -1,0 +1,24 @@
+{
+  "company_name": "Aurelia Tech Holdings plc",
+  "ticker": "AUR",
+  "base_currency": "GBP",
+  "shares_in_issue_millions": 95,
+  "current_dividend_per_share": 0.18,
+  "current_market_price": 14.30,
+  "eps_current": 0.42,
+  "payout_ratio_history_avg": 0.36,
+  "high_growth_rate": 0.22,
+  "high_growth_years": 7,
+  "transition_years": 8,
+  "terminal_growth_rate": 0.055,
+  "cost_of_equity": 0.11,
+  "history": [
+    {"year": 2020, "dividend_per_share": 0.04},
+    {"year": 2021, "dividend_per_share": 0.07},
+    {"year": 2022, "dividend_per_share": 0.10},
+    {"year": 2023, "dividend_per_share": 0.13},
+    {"year": 2024, "dividend_per_share": 0.16},
+    {"year": 2025, "dividend_per_share": 0.18}
+  ],
+  "notes": "Deliberately stretched assumptions: 22 percent high growth and 5.5 percent terminal growth. Designed to surface the DDM warnings on aggressive inputs and to stress the sensitivity grid."
+}

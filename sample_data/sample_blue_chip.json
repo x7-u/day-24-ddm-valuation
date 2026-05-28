@@ -1,0 +1,28 @@
+{
+  "company_name": "Albion Consumer plc",
+  "ticker": "ALBN",
+  "base_currency": "GBP",
+  "shares_in_issue_millions": 480,
+  "current_dividend_per_share": 0.58,
+  "current_market_price": 11.40,
+  "eps_current": 1.15,
+  "payout_ratio_history_avg": 0.48,
+  "high_growth_rate": 0.055,
+  "high_growth_years": 5,
+  "transition_years": 5,
+  "terminal_growth_rate": 0.025,
+  "cost_of_equity": 0.085,
+  "history": [
+    {"year": 2016, "dividend_per_share": 0.39},
+    {"year": 2017, "dividend_per_share": 0.41},
+    {"year": 2018, "dividend_per_share": 0.43},
+    {"year": 2019, "dividend_per_share": 0.45},
+    {"year": 2020, "dividend_per_share": 0.46},
+    {"year": 2021, "dividend_per_share": 0.49},
+    {"year": 2022, "dividend_per_share": 0.52},
+    {"year": 2023, "dividend_per_share": 0.54},
+    {"year": 2024, "dividend_per_share": 0.56},
+    {"year": 2025, "dividend_per_share": 0.58}
+  ],
+  "notes": "Mature staples business. Eight straight years of dividend growth around 4 to 5 percent. Modest cost of equity reflects the defensive profile."
+}
